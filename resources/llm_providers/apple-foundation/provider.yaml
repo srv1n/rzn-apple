@@ -1,0 +1,52 @@
+version: 1
+kind: llm_provider
+
+provider:
+  id: apple-foundation
+  display_name: Apple Intelligence
+  publisher: RZN
+  locality: local
+  privacy: on_device
+  no_api_key: true
+
+runtime:
+  kind: llm_sidecar_jsonl
+  protocol_version: 1
+  entrypoint:
+    macos_arm64: bin/macos/arm64/rzn-apple-foundation
+  commands:
+    availability: ["availability"]
+    ask: ["ask"]
+    generate: ["generate"]
+    stream: ["stream"]
+    serve: ["serve"]
+    mcp: ["mcp"]
+
+models:
+  - id: system-language-model
+    display_name: Apple Intelligence
+    family: FoundationModels
+    context_window: null
+    supports_streaming: true
+    supports_tools: false
+    supports_json_mode: false
+    supports_images: false
+
+availability:
+  requires:
+    os: macos
+    min_os_version: "26.0"
+    apple_silicon: true
+    apple_intelligence_enabled: true
+  unavailable_reasons:
+    device_not_eligible: Device does not support Apple Intelligence.
+    apple_intelligence_not_enabled: Apple Intelligence is off in System Settings.
+    model_not_ready: Apple Intelligence model assets are still downloading or temporarily unavailable.
+
+ux:
+  setup_label: Apple Intelligence
+  setup_summary: Uses Apple's on-device Foundation Models runtime. No model download or API key is required when Apple Intelligence is available.
+  limitations:
+    - Best for short local tasks: summarization, rewriting, extraction, and lightweight chat.
+    - Not a replacement for frontier coding or agentic reasoning models.
+    - Availability depends on the user's device, OS, language/region settings, and Apple Intelligence state.

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Build and Test
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          swift --version
+          xcodebuild -version
+
+      - name: Test
+        run: make test
+
+      - name: Build
+        run: make build
+
+      - name: Package release asset
+        run: make package
+
+      - name: Smoke CLI surfaces that do not require Apple Intelligence
+        run: |
+          bin/macos/arm64/rzn-apple-foundation version
+          bin/macos/arm64/rzn-apple-foundation help
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.1.0"}}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | bin/macos/arm64/rzn-apple-foundation mcp
+
+      - name: Upload release package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rzn-apple-macos-arm64
+          path: |
+            dist/release/rzn-apple-macos-arm64.tar.gz
+            dist/release/rzn-apple-macos-arm64.tar.gz.sha256

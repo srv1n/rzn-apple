@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish, for example v0.1.0"
+        required: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Release
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          swift --version
+          xcodebuild -version
+
+      - name: Test
+        run: make test
+
+      - name: Build release package
+        run: make package
+
+      - name: Verify package checksum
+        run: |
+          cd dist/release
+          shasum -a 256 -c rzn-apple-macos-arm64.tar.gz.sha256
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/release/rzn-apple-macos-arm64.tar.gz dist/release/rzn-apple-macos-arm64.tar.gz.sha256 --clobber
+          else
+            gh release create "$TAG" dist/release/rzn-apple-macos-arm64.tar.gz dist/release/rzn-apple-macos-arm64.tar.gz.sha256 --title "$TAG" --notes-from-tag
+          fi

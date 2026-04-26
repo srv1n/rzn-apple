@@ -1,0 +1,24 @@
+.build/
+.swiftpm/
+bin/
+dist/
+DerivedData/
+*.xcodeproj
+.DS_Store
+
+benchmarks/results/
+__pycache__/
+**/__pycache__/
+*.pyc
+examples/adapter-proof/data/
+
+# Local editor and package-manager noise
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Release/signing material should be supplied out of band.
+*.sig
+*.pem
+*.p12

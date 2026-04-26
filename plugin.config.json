@@ -1,0 +1,46 @@
+{
+  "id": "apple-foundation-runtime",
+  "version": "0.1.0",
+  "name": "Apple Intelligence Runtime",
+  "description": "First-party local Apple Foundation Models sidecar for RZN AI profiles.",
+  "platforms": ["macos_arm64"],
+  "mcp_protocol_version": "2025-06-18",
+  "workers": [
+    {
+      "id": "apple-foundation",
+      "kind": "mcp_stdio",
+      "auto_start": false,
+      "entrypoint": {
+        "macos_arm64": "bin/macos/arm64/rzn-apple-foundation"
+      },
+      "args": ["mcp"],
+      "env": {
+        "RZN_FEATURE": "apple-foundation"
+      },
+      "tools_namespace": "plugin:apple-foundation-runtime"
+    }
+  ],
+  "resources": [
+    { "path": "bin" },
+    { "path": "resources/llm_providers" },
+    { "path": "resources/systems" }
+  ],
+  "shared_payloads": [
+    {
+      "source": "bin",
+      "dest": "bin"
+    },
+    {
+      "source": "resources/llm_providers",
+      "dest": "resources/llm_providers"
+    },
+    {
+      "source": "resources/systems",
+      "dest": "resources/systems"
+    },
+    {
+      "source": "README.md",
+      "dest": "README.md"
+    }
+  ]
+}

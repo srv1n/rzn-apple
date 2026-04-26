@@ -1,0 +1,28 @@
+candidates:
+  - id: apple-nl-sentence-en
+    kind: cli
+    command: rzn-apple-foundation embed-batch
+    purpose: Primary v1 local/private embedding.
+  - id: apple-nl-contextual-en-mean
+    kind: future
+    purpose: Optional contextual pooling experiment.
+  - id: sentence-transformers/all-MiniLM-L6-v2
+    kind: sentence-transformers
+    purpose: Cheap local baseline.
+  - id: BAAI/bge-m3
+    kind: sentence-transformers
+    purpose: Strong open local baseline.
+  - id: Qwen/Qwen3-Embedding-0.6B
+    kind: sentence-transformers
+    purpose: Current strong small embedding model.
+  - id: text-embedding-3-large
+    kind: openai
+    env: OPENAI_API_KEY
+    purpose: Optional hosted baseline.
+
+quick_tasks:
+  - STSBenchmark
+  - SICK-R
+  - SciFact
+  - NFCorpus
+  - TwentyNewsgroupsClustering

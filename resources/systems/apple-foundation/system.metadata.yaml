@@ -1,0 +1,25 @@
+version: 1
+id: apple-foundation
+display_name: Apple Intelligence
+category: ai
+summary: Use Apple's on-device language model through the Foundation Models framework.
+install:
+  kind: signed_plugin
+  requires_network_after_install: false
+setup:
+  steps:
+    - id: check_availability
+      label: Check Apple Intelligence
+      kind: healthcheck
+      command: availability
+    - id: add_profile
+      label: Add AI profile
+      kind: host_action
+      action: ai_profile.create
+quick_starts:
+  - id: summarize_clipboard
+    title: Summarize selected text locally
+    prompt: Summarize this text in three bullets.
+  - id: rewrite_concise
+    title: Rewrite concisely
+    prompt: Rewrite this message to be concise and clear.
