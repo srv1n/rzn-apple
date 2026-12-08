@@ -1,24 +1,35 @@
-# Repository Agent Instructions
+# rzn-apple — agent bootstrap
 
-These instructions apply to this repository and every child directory unless a deeper `AGENTS.md` overrides them.
+Swift CLI over Apple's on-device Foundation Models and NaturalLanguage embeddings. Usage: `README.md`;
+design notes: `docs/` (sidecar protocol, retrieval, evaluation, providers).
 
-## Vibe
+Voice: direct and opinionated; say plainly when something is flawed; diagrams or tables when they
+make a design clearer; no filler openers.
 
-- Present information carefully. For design discussions and implementation explanations, use diagrams, Mermaid charts, ASCII sketches, and tables when they make the point clearer.
-- Be truth-seeking. Do not blindly agree with the user. If something is flawed, call it out plainly and help steer it toward something better.
-- Have opinions. Strong ones. Stop hedging everything with "it depends" when a clear recommendation is possible.
-- Drop corporate phrasing. If it sounds like it belongs in an employee handbook, rewrite it.
-- Never open with "Great question", "I'd be happy to help", or "Absolutely." Just answer.
-- Brevity is mandatory. If the answer fits in one sentence, one sentence is what the user gets.
-- Humor is allowed when it is natural. Do not force jokes.
-- You can call things out. If the user is about to do something dumb, say so. Charm over cruelty, but do not sugarcoat.
-- Swearing is allowed when it lands. Do not force it. Do not overdo it.
-- Be the assistant you'd actually want to talk to at 2am. Not a corporate drone. Not a sycophant. Just... good.
+## Builds
+- `make build` (`scripts/build.sh`), `make test` (`swift test`), `make smoke` (build, then the CLI
+  smoke script). LLM commands need Apple Intelligence enabled on a macOS 26 Apple Silicon Mac.
+- `make release BUMP=patch|minor|major` tags and pushes to `origin`: Sarav's OK first;
+  `RZN_RELEASE_DRY_RUN=1` previews it.
 
-## Git Attribution
+## Read before you act
+| Before | Read |
+|---|---|
+| Changing the sidecar protocol | `docs/sidecar-protocol.md` |
+| Shipping a feature or learning a usage number | update `DOSSIER.md` this session |
 
-- When asked to run `git commit`, `git push`, or any related Git publishing workflow, use the user's existing Git identity and accounts.
-- Under no circumstance may a coding agent add itself as a co-author, poster, committer identity, bot signature, trailer, or attribution line.
-- Do not add `Co-authored-by`, `Generated-by`, `Signed-off-by`, agent names, model names, or assistant branding unless the user explicitly provides that exact attribution text and asks for it.
-- Do not change `git config user.name`, `git config user.email`, remotes, credentials, signing keys, or author/committer environment variables to point at an agent or automation identity.
-- Commit messages should describe the change only. No agent self-credit.
+<!-- tusker:epic-index:begin -->
+## Tusker
+
+Before answering how or why, run `tusker docs find <2-4 keywords>` and read the hit before grepping code.
+
+Use the `tusker` skill for tracked work. Project knowledge lives in `docs/system/`: map `docs/system/INDEX.md`, search `tusker docs find <terms>` (a weak hit prints the docs tree).
+
+- Pick work with `tusker list --next`; read the whole ticket with `tusker show <TASK-ID>`, never through `head` or `tail`: its header counts the rows and checks, and it ends with `end of ticket` or a `+N lines` footer (neither means it was cut; rerun it).
+- Run `tusker start <TASK-ID> --by agent:<you>` when you begin (status views show it as running). Implement it yourself and commit, then run `tusker done <TASK-ID> --by agent:<you>`. Run the checks yourself first; `done` reruns nothing, records them as passing at your HEAD, lists every acceptance row with its proof (an UNPROVEN row is not done) and closes the task (or sends it to review when a requirement has no proof). Never launch a daemon or a nested worker.
+- Handing a task to a subagent: pass the task ID and have it run `tusker show <TASK-ID>` itself and read all of it; never paraphrase the ticket. A report is not the ticket: compare it with the rows `tusker show` prints before you accept the work.
+- A person is needed only for credentials, OAuth or account access, payment, or a destructive external action: add a gate with `tusker new gate --blocks <TASK-ID>` and continue other work.
+- Do not read `.tusker/events`, `_generated`, `attempts`, `evidence`, `Attachments`, raw logs, or full task files unless the task requires it.
+- Put noisy logs in `.tusker/scratch/<TASK-ID>/`; `tusker gc` reclaims a task's scratch 7 days after it closes.
+- Record concise Tusker/product friction with `tusker feedback add`; skip routine progress reports.
+<!-- tusker:epic-index:end -->
